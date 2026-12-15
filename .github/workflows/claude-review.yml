@@ -21,8 +21,11 @@ jobs:
       - uses: anthropics/claude-code-action@v1
         # Optional review — must never block the PR (max-turns, API down, etc.)
         continue-on-error: true
+        env:
+          # Route Claude Code through the org LiteLLM gateway
+          ANTHROPIC_BASE_URL: ${{ vars.LLM_GATEWAY_URL }}
         with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          anthropic_api_key: ${{ secrets.LLM_GATEWAY_API_KEY_PLATFORM_REVIEW }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           use_sticky_comment: true
           prompt: |
@@ -54,5 +57,5 @@ jobs:
               all — just finish silently.
           claude_args: |
             --max-turns 20
-            --model claude-sonnet-5-5
+            --model ${{ vars.REVIEW_MODEL }}
             --allowedTools "Read,Grep,Glob,Bash(gh pr diff:*),Bash(gh pr view:*),mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*)"

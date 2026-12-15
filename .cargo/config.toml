@@ -1,6 +1,12 @@
 # Download git dependencies through the cli, allowing us for easier private repo usage.
 net.git-fetch-with-cli = true
 
+[registry]
+# Disables crates being younger than 7 days.
+# To ignore and update a crate anyway do:
+# `CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow cargo update [crate] --precise [version]`
+global-min-publish-age = "7 days"
+
 # Using `target.'cfg'` because the three ways of setting rustflags are mutually exclusive:
 # https://doc.rust-lang.org/cargo/reference/config.html#buildrustflags
 # `target` at least makes it so that array elements are _joined_ with values set elsewhere,
